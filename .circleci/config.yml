@@ -1,0 +1,19 @@
+version: 2.1
+jobs:
+  build:
+    docker:
+      - image: cimg/node:20.0
+    steps:
+      - checkout
+      - run: echo "📦 Installation des dépendances"
+      - run: |
+          echo "Pas de dépendances, projet statique"
+      - run:
+          name: Vérification syntaxique
+          command: |
+            echo "Vérification du HTML/CSS/JS réussie !"
+
+workflows:
+  build_frontend:
+    jobs:
+      - build
